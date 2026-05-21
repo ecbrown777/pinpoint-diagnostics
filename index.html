@@ -1904,9 +1904,12 @@
             <span class="s-label">Get Service</span>
             <h2 class="s-head" id="contact-h2">Request Mobile Forklift Repair in Orange County</h2>
           </div>
-          <form class="c-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="handleSubmit(event)" novalidate>
-            <input type="hidden" name="form-name" value="contact">
-            <div style="display:none"><label>Don't fill this out: <input name="bot-field"></label></div>
+          <form class="c-form" onsubmit="handleSubmit(event)" novalidate>
+            <input type="hidden" name="access_key" value="f139a1e8-dba5-4716-9ba8-87f4c90599d6">
+            <input type="hidden" name="subject" value="New Service Request — Pinpoint Diagnostics">
+            <input type="hidden" name="from_name" value="Pinpoint Diagnostics Website">
+            <input type="hidden" name="redirect" value="false">
+            <input type="checkbox" name="botcheck" style="display:none">
             <div class="f-row">
               <div class="f-group">
                 <label for="fname">Your Name *</label>
@@ -2111,11 +2114,13 @@
       const data = new FormData(form);
       btn.textContent = 'Sending...';
       btn.disabled = true;
-      fetch('/', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data).toString()
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data))
       })
+      .then(res => res.json())
+      .then(json => { if (!json.success) throw new Error('Failed'); })
       .then(() => {
         btn.textContent = '✅ Request Sent! We\'ll contact you shortly.';
         btn.style.background = 'var(--green)';
