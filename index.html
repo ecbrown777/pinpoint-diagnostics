@@ -604,6 +604,67 @@
     .t-sep { width: 5px; height: 5px; background: rgba(11,37,69,.3); border-radius: 50%; flex-shrink: 0; }
 
     /* ═══════════════════════════════════════════════════════════════
+       CHAMBER OF COMMERCE BADGE
+    ═══════════════════════════════════════════════════════════════ */
+    .coc-section {
+      background: linear-gradient(135deg, #0B2545 0%, #163762 100%);
+      padding: 64px 0;
+    }
+    .coc-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .coc-text h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 16px;
+    }
+    .coc-text p {
+      color: var(--silver-lt);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+    .coc-badge-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .coc-badge-wrapper a {
+      display: inline-block;
+      transition: transform .3s ease, filter .3s ease;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+    }
+    .coc-badge-wrapper a:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 15px 40px rgba(0,0,0,0.4));
+    }
+    .coc-badge-wrapper img {
+      display: block;
+      width: auto;
+      height: 150px;
+    }
+
+    @media (max-width: 768px) {
+      .coc-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .coc-text h2 {
+        font-size: 1.6rem;
+      }
+      .coc-badge-wrapper {
+        justify-content: center;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
        CORE SERVICES
     ═══════════════════════════════════════════════════════════════ */
     .services-section { background: var(--off-white); }
@@ -1413,6 +1474,25 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════
+       CHAMBER OF COMMERCE BADGE
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="coc-section" aria-labelledby="coc-h2">
+    <div class="container">
+      <div class="coc-content">
+        <div class="coc-text">
+          <h2 id="coc-h2">Chamber of Commerce Verified</h2>
+          <p>Pinpoint Diagnostics is a proud, verified member of the Chamber of Commerce. Our commitment to business excellence, professional standards, and customer satisfaction is recognized and certified.</p>
+        </div>
+        <div class="coc-badge-wrapper">
+          <a id='COCBadgeURL' href='https://www.chamberofcommerce.com/business-directory/california/irvine/forklift-dealer/2013048737-pinpoint-diagnostics-mobile-hydraulic-and-forklift-repair-service?source=memberwebsite' target='_blank' rel='noopener noreferrer' aria-label="Chamber of Commerce - Verified Business">
+            <img style='width:auto;height:150px;' id='COCBadgeIMG' src='https://coc.codes/images/badge/2013048737' alt="Pinpoint Diagnostics Chamber of Commerce Badge">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
        CORE SERVICES
   ═══════════════════════════════════════════════════════════════ -->
   <section class="services-section section-pad" id="services" aria-labelledby="svc-h2">
@@ -1904,12 +1984,9 @@
             <span class="s-label">Get Service</span>
             <h2 class="s-head" id="contact-h2">Request Mobile Forklift Repair in Orange County</h2>
           </div>
-          <form class="c-form" onsubmit="handleSubmit(event)" novalidate>
-            <input type="hidden" name="access_key" value="f139a1e8-dba5-4716-9ba8-87f4c90599d6">
-            <input type="hidden" name="subject" value="New Service Request — Pinpoint Diagnostics">
-            <input type="hidden" name="from_name" value="Pinpoint Diagnostics Website">
-            <input type="hidden" name="redirect" value="false">
-            <input type="checkbox" name="botcheck" style="display:none">
+          <form class="c-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="handleSubmit(event)" novalidate>
+            <input type="hidden" name="form-name" value="contact">
+            <div style="display:none"><label>Don't fill this out: <input name="bot-field"></label></div>
             <div class="f-row">
               <div class="f-group">
                 <label for="fname">Your Name *</label>
@@ -2114,13 +2191,11 @@
       const data = new FormData(form);
       btn.textContent = 'Sending...';
       btn.disabled = true;
-      fetch('https://api.web3forms.com/submit', {
+      fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(data))
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString()
       })
-      .then(res => res.json())
-      .then(json => { if (!json.success) throw new Error('Failed'); })
       .then(() => {
         btn.textContent = '✅ Request Sent! We\'ll contact you shortly.';
         btn.style.background = 'var(--green)';
