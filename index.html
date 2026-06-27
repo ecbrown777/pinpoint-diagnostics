@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- ═══ FAVICON ═══ -->
+  <link rel="icon" type="image/png" href="pd-logo.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="pd-logo.png">
+
   <!-- ═══ PRIMARY SEO META ═══ -->
   <title>Forklift Repair Orange County | Mobile Service | Pinpoint Diagnostics — 949-331-8520</title>
   <meta name="description" content="Pinpoint Diagnostics — Orange County's #1 mobile forklift repair & hydraulic service. We come to YOU. ASE Master Certified Technician, Certified Toyota Technician. Serving Lake Forest to San Clemente, Costa Mesa to Buena Park. Call 949-331-8520.">
@@ -139,6 +143,222 @@
     img { max-width: 100%; display: block; }
     ul { list-style: none; }
     button { font-family: inherit; }
+
+    /* ─── 3D Spinning Logo Animation ─── */
+    @keyframes spin3d {
+      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+    }
+    .logo-spin {
+      display: inline-block;
+      perspective: 1000px;
+    }
+    .logo-spin img {
+      animation: spin3d 8s linear infinite;
+      transform-style: preserve-3d;
+    }
+
+    /* ─── Chamber of Commerce Badge ─── */
+    .coc-section {
+      background: linear-gradient(135deg, #0B2545 0%, #163762 100%);
+      padding: 64px 0;
+    }
+    .coc-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .coc-text h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 16px;
+    }
+    .coc-text p {
+      color: var(--silver-lt);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .coc-badge-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .coc-badge-wrapper a {
+      display: inline-block;
+      transition: transform .3s ease, filter .3s ease;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+    }
+    .coc-badge-wrapper a:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 15px 40px rgba(0,0,0,0.4));
+    }
+    .coc-badge-wrapper img {
+      display: block;
+      width: auto;
+      height: 150px;
+    }
+    @media (max-width: 768px) {
+      .coc-content { grid-template-columns: 1fr; gap: 32px; }
+      .coc-text h2 { font-size: 1.6rem; }
+    }
+
+    /* ─── Work Gallery ─── */
+    .work-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 1 / 1;
+    }
+    .work-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .work-item:hover img {
+      transform: scale(1.08);
+    }
+    .work-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(11,37,69,0.95), transparent);
+      color: var(--white);
+      padding: 24px 16px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    /* ─── Header Banner Image ─── */
+    .header-banner {
+      width: 100%;
+      background: var(--dark);
+      overflow: hidden;
+      display: block;
+      line-height: 0;
+    }
+    .header-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 280px;
+      object-fit: cover;
+      object-position: center;
+    }
+    @media (max-width: 768px) {
+      .header-banner img {
+        max-height: 180px;
+      }
+    }
+
+    /* ─── Service Area Map Section ─── */
+    .service-area-section {
+      background: var(--white);
+      padding: 96px 0;
+    }
+    .service-area-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 48px;
+    }
+    .service-area-info h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--yellow);
+      display: inline-block;
+    }
+    .service-area-info p {
+      font-size: 1rem;
+      color: var(--text-lt);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .service-area-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .sa-stat {
+      background: var(--off-white);
+      border-left: 4px solid var(--yellow);
+      padding: 16px 20px;
+    }
+    .sa-stat .sn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--navy);
+      display: block;
+      line-height: 1;
+    }
+    .sa-stat .sl {
+      font-size: .78rem;
+      color: var(--text-lt);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-top: 4px;
+      display: block;
+    }
+    .service-area-map {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 4px solid var(--navy);
+    }
+    .service-area-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .map-pin-overlay {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--yellow);
+      color: var(--navy);
+      padding: 8px 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-md);
+      z-index: 10;
+    }
+    @media (max-width: 1024px) {
+      .service-area-grid { grid-template-columns: 1fr; gap: 32px; }
+      .service-area-map { height: 400px; }
+    }
+    @media (max-width: 768px) {
+      .service-area-stats { grid-template-columns: 1fr; }
+      .service-area-map { height: 350px; }
+    }
 
     /* ─── Layout ─── */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
@@ -381,7 +601,7 @@
     ═══════════════════════════════════════════════════════════════ */
     .hero {
       position: relative;
-      background: var(--dark);
+      background: var(--dark) url('pinpoint-banner-dark.png') center center / cover no-repeat;
       overflow: hidden;
       min-height: 88vh;
       display: flex;
@@ -390,7 +610,7 @@
     .hero-bg-grad {
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(11,37,69,.98) 0%, rgba(22,55,98,.88) 55%, rgba(6,13,26,.96) 100%);
+      background: linear-gradient(125deg, rgba(11,37,69,.85) 0%, rgba(22,55,98,.70) 55%, rgba(6,13,26,.92) 100%);
     }
     .hero-diag {
       position: absolute;
@@ -1257,6 +1477,13 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════
+       HEADER BANNER IMAGE
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="header-banner" aria-label="Pinpoint Diagnostics Forklift Repair - Orange County, CA">
+    <img src="pinpoint-header-banner.png" alt="Pinpoint Diagnostics Forklift Repair - Keeping Your Business Moving - Orange County, CA">
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
        NAVIGATION
   ═══════════════════════════════════════════════════════════════ -->
   <nav class="nav" role="navigation" aria-label="Main navigation">
@@ -1264,9 +1491,7 @@
       <div class="nav-inner">
         <a href="#home" class="logo-wrap" aria-label="Pinpoint Diagnostics Home">
           <div class="logo-hex">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/>
-            </svg>
+            <img src="pd-logo.png" alt="Pinpoint Diagnostics Logo" style="width: 100%; height: 100%; object-fit: contain;">
           </div>
           <div class="logo-text">
             <span class="brand">Pinpoint Diagnostics</span>
@@ -1357,10 +1582,8 @@
 
           <div class="hero-right" aria-hidden="true">
             <div class="hero-panel">
-              <div class="panel-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                </svg>
+              <div class="panel-icon logo-spin">
+                <img src="pd-logo.png" alt="Pinpoint Diagnostics Logo - Spinning" style="width: 100%; height: 100%; object-fit: contain;">
               </div>
               <h3>Certified Mobile Technicians</h3>
               <p>Fully-equipped service trucks dispatched directly to your Orange County location loaded with equipment and diagnostic tools. Most repairs completed on the first visit.</p>
@@ -1411,6 +1634,25 @@
       <span class="t-item">✓ Scissor &amp; Boom Lifts</span><span class="t-sep"></span>
     </div>
   </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CHAMBER OF COMMERCE BADGE
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="coc-section" aria-labelledby="coc-h2">
+    <div class="container">
+      <div class="coc-content">
+        <div class="coc-text">
+          <h2 id="coc-h2">Chamber of Commerce Verified</h2>
+          <p>Pinpoint Diagnostics is a proud, verified member of the Chamber of Commerce. Our commitment to business excellence, professional standards, and customer satisfaction is recognized and certified.</p>
+        </div>
+        <div class="coc-badge-wrapper">
+          <a id='COCBadgeURL' href='https://www.chamberofcommerce.com/business-directory/california/irvine/forklift-dealer/2013048737-pinpoint-diagnostics-mobile-hydraulic-and-forklift-repair-service?source=memberwebsite' target='_blank' rel='noopener noreferrer' aria-label="Chamber of Commerce - Verified Business">
+            <img style='width:auto;height:150px;' id='COCBadgeIMG' src='https://coc.codes/images/badge/2013048737' alt="Pinpoint Diagnostics Chamber of Commerce Badge">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ═══════════════════════════════════════════════════════════════
        CORE SERVICES
@@ -1618,6 +1860,61 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════
+       SERVICE AREA MAP — ORANGE COUNTY OVERVIEW
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="service-area-section" id="service-map" aria-labelledby="map-h2">
+    <div class="container">
+      <div class="sec-header-center">
+        <span class="s-label">📍 Coverage Map</span>
+        <h2 class="s-head" id="map-h2">Our Service Region — <em>All of Orange County, CA</em></h2>
+        <div class="underbar center"></div>
+        <p class="s-sub">Pinpoint Diagnostics provides mobile forklift repair and hydraulic service to every city, town, and industrial corridor in Orange County, California. View our complete service coverage area below.</p>
+      </div>
+
+      <div class="service-area-grid">
+        <div class="service-area-info">
+          <h3>📍 Where We Service</h3>
+          <p><strong>Full Orange County, CA Coverage:</strong> From the coastal communities of San Clemente and Dana Point to the industrial hubs of Anaheim and Buena Park, our mobile service vans dispatch directly to your location anywhere in OC.</p>
+          <p>Our pin-drop service map shows our complete coverage area — <strong>800+ square miles</strong> of Orange County, including every major city and unincorporated area.</p>
+
+          <div class="service-area-stats">
+            <div class="sa-stat">
+              <span class="sn">34+</span>
+              <span class="sl">Cities Served</span>
+            </div>
+            <div class="sa-stat">
+              <span class="sn">800+</span>
+              <span class="sl">Sq Miles Coverage</span>
+            </div>
+            <div class="sa-stat">
+              <span class="sn">3.2M+</span>
+              <span class="sl">OC Population Served</span>
+            </div>
+            <div class="sa-stat">
+              <span class="sn">100%</span>
+              <span class="sl">Mobile Dispatch</span>
+            </div>
+          </div>
+
+          <a href="tel:9493318520" class="btn btn-yellow" style="margin-top: 12px;">📞 Call for Service Anywhere in OC</a>
+        </div>
+
+        <div class="service-area-map">
+          <div class="map-pin-overlay">📍 Service Area: All of Orange County, CA</div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d215876.66!2d-117.85!3d33.65!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1715000000000!5m2!1sen!2sus"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Pinpoint Diagnostics Service Area - Orange County, CA"
+            aria-label="Map showing Orange County, CA service area for Pinpoint Diagnostics mobile forklift repair">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
        CITIES / SERVICE AREA
   ═══════════════════════════════════════════════════════════════ -->
   <section class="cities-section section-pad" id="cities" aria-labelledby="cities-h2">
@@ -1682,6 +1979,46 @@
               <span><strong>Warning lights or error codes on dashboard</strong> — OEM diagnostic tools for Toyota, Hyster, Yale &amp; CAT to read and resolve fault codes fast.</span>
             </li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       WORK GALLERY / PORTFOLIO
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="services-section section-pad" style="background: var(--off-white);">
+    <div class="container">
+      <div class="sec-header-center">
+        <span class="s-label">Our Work</span>
+        <h2 class="s-head">Services &amp; <em>Equipment Examples</em></h2>
+        <div class="underbar center"></div>
+        <p class="s-sub">See examples of the forklift repair, hydraulic equipment maintenance, and on-site service work we provide across Orange County.</p>
+      </div>
+      <div class="work-gallery">
+        <div class="work-item">
+          <img src="shop-wide.png" alt="Mobile forklift repair service on-site">
+          <div class="work-label">On-Site Service</div>
+        </div>
+        <div class="work-item">
+          <img src="shop-portrait.png" alt="Forklift maintenance and repair work">
+          <div class="work-label">Maintenance Work</div>
+        </div>
+        <div class="work-item">
+          <img src="shop-garage.png" alt="Equipment repair in shop setting">
+          <div class="work-label">Equipment Repair</div>
+        </div>
+        <div class="work-item">
+          <img src="forklift-types.jpg" alt="Multiple forklift types and equipment serviced">
+          <div class="work-label">All Equipment Types</div>
+        </div>
+        <div class="work-item">
+          <img src="parts-spread.png" alt="Quality forklift and hydraulic parts">
+          <div class="work-label">Parts Supply</div>
+        </div>
+        <div class="work-item">
+          <img src="ase-master.png" alt="ASE Master Certified technician credentials">
+          <div class="work-label">Certified Expert</div>
         </div>
       </div>
     </div>
@@ -1904,12 +2241,9 @@
             <span class="s-label">Get Service</span>
             <h2 class="s-head" id="contact-h2">Request Mobile Forklift Repair in Orange County</h2>
           </div>
-          <form class="c-form" onsubmit="handleSubmit(event)" novalidate>
-            <input type="hidden" name="access_key" value="f139a1e8-dba5-4716-9ba8-87f4c90599d6">
-            <input type="hidden" name="subject" value="New Service Request — Pinpoint Diagnostics">
-            <input type="hidden" name="from_name" value="Pinpoint Diagnostics Website">
-            <input type="hidden" name="redirect" value="false">
-            <input type="checkbox" name="botcheck" style="display:none">
+          <form class="c-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="handleSubmit(event)" novalidate>
+            <input type="hidden" name="form-name" value="contact">
+            <div style="display:none"><label>Don't fill this out: <input name="bot-field"></label></div>
             <div class="f-row">
               <div class="f-group">
                 <label for="fname">Your Name *</label>
@@ -2013,7 +2347,7 @@
         <div>
           <a href="#home" class="logo-wrap" style="margin-bottom:14px;display:inline-flex;" aria-label="Pinpoint Diagnostics">
             <div class="logo-hex">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <img src="pd-logo.png" alt="Pinpoint Diagnostics Logo" style="width: 100%; height: 100%; object-fit: contain;">
             </div>
             <div class="logo-text">
               <span class="brand">Pinpoint Diagnostics</span>
@@ -2114,13 +2448,11 @@
       const data = new FormData(form);
       btn.textContent = 'Sending...';
       btn.disabled = true;
-      fetch('https://api.web3forms.com/submit', {
+      fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(data))
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString()
       })
-      .then(res => res.json())
-      .then(json => { if (!json.success) throw new Error('Failed'); })
       .then(() => {
         btn.textContent = '✅ Request Sent! We\'ll contact you shortly.';
         btn.style.background = 'var(--green)';
