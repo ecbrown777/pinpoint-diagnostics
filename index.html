@@ -2241,9 +2241,9 @@
             <span class="s-label">Get Service</span>
             <h2 class="s-head" id="contact-h2">Request Mobile Forklift Repair in Orange County</h2>
           </div>
-          <form class="c-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="handleSubmit(event)" novalidate>
-            <input type="hidden" name="form-name" value="contact">
-            <div style="display:none"><label>Don't fill this out: <input name="bot-field"></label></div>
+          <form class="c-form" name="contact" onsubmit="handleSubmit(event)" novalidate>
+            <input type="hidden" name="access_key" value="5ca605af-486b-480a-82b8-16cebd765c9a">
+            <input type="hidden" name="subject" value="New Service Request — Pinpoint Diagnostics">
             <div class="f-row">
               <div class="f-group">
                 <label for="fname">Your Name *</label>
@@ -2442,28 +2442,30 @@
 
     // ─── Contact Form ───
     function handleSubmit(e) {
-      e.preventDefault();
-      const form = e.target;
-      const btn = document.getElementById('submit-btn');
-      const data = new FormData(form);
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data).toString()
-      })
-      .then(() => {
-        btn.textContent = '✅ Request Sent! We\'ll contact you shortly.';
-        btn.style.background = 'var(--green)';
-        btn.style.color = '#fff';
-        form.reset();
-      })
-      .catch(() => {
-        btn.textContent = '❌ Error — please call 949-331-8520 directly.';
-        btn.disabled = false;
-      });
-    }
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(Object.fromEntries(new FormData(form)))
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      btn.textContent = '✅ Request Sent! We\'ll contact you shortly.';
+      btn.style.background = 'var(--green)';
+      btn.style.color = '#fff';
+      form.reset();
+    } else { throw new Error(data.message); }
+  })
+  .catch(() => {
+    btn.textContent = '❌ Error — please call 949-331-8520 directly.';
+    btn.disabled = false;
+  });
+}
 
     // ─── Smooth scroll for anchor links ───
     document.querySelectorAll('a[href^="#"]').forEach(a => {
