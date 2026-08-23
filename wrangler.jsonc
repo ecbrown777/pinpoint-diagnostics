@@ -16,14 +16,8 @@
     "directory": "./public"
   },
 
-  "routes": [
-    {
-      "pattern": "https://pinpoint-diagnostics.com/*",
-      "script": "pinpoint-diagnostics"
-    },
-    {
-      "pattern": "https://www.pinpoint-diagnostics.com/*",
-      "script": "pinpoint-diagnostics"
-    }
-  ]
+  // Declare the secret — set the real value with:
+  //   wrangler secret put WEB3FORMS_KEY
+  // Get a free key at https://web3forms.com (routes messages to eric@pinpoint-diagnostics.com)
+  "vars": {}
 }

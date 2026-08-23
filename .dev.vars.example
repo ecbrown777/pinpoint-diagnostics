@@ -1,0 +1,7 @@
+# Copy this file to .dev.vars for local Wrangler development
+# .dev.vars is gitignored — never commit real secrets
+
+# Get your free access key at https://web3forms.com
+# In production, set this as a Cloudflare Worker secret:
+#   wrangler secret put WEB3FORMS_KEY
+WEB3FORMS_KEY=your_web3forms_access_key_here
