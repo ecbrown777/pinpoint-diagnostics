@@ -1,8 +1,3 @@
-const ALLOWED_ORIGINS = [
-  "https://pinpoint-diagnostics.com",
-  "https://www.pinpoint-diagnostics.com",
-];
-
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
