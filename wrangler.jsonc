@@ -3,14 +3,16 @@
   "name": "pinpoint-diagnostics",
   "main": "src/index.js",
   "compatibility_date": "2026-06-27",
+
   "observability": {
     "enabled": true
   },
+
   "compatibility_flags": [
     "nodejs_compat"
   ],
 
-  // Serve your static site from /public
+  // Serve static files from /public
   "assets": {
     "directory": "./public"
   },
@@ -27,5 +29,4 @@
     }
   ]
 }
-
 
