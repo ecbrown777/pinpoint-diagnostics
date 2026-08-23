@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h2>Contact Us</h2>
+
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" required></textarea>
+
+    <input type="hidden" name="redirect" value="https://pinpoint-diagnostics.com/thank-you.html">
+
+    <button type="submit">Send Message</button>
+  </form>
+</body>
+</html>
