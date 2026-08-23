@@ -186,6 +186,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="pinpoint-banner-dark.webp" as="image" type="image/webp" fetchpriority="high">
 
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -1534,6 +1535,49 @@
     @media (max-width: 360px) {
       .container { padding: 0 16px; }
     }
+
+    /* Skip layout and paint for lower-page content until it approaches the viewport. */
+    .coc-section,
+    .services-section,
+    .types-section,
+    .editorial-section,
+    .service-area-section,
+    .cities-section,
+    .deep-section,
+    .why-section,
+    .faq-section,
+    .emerg-section,
+    .contact-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 800px;
+    }
+
+    .type-card:not(.visible),
+    .why-card:not(.visible),
+    .deep-card:not(.visible) {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .deep-card {
+      transition: opacity .55s ease, transform .55s ease, border-top-color .3s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-spin img,
+      .trust-track {
+        animation: none;
+      }
+
+      .svc-card,
+      .type-card,
+      .why-card,
+      .deep-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1733,7 +1777,7 @@
         </div>
         <div class="coc-badge-wrapper">
           <a id='COCBadgeURL' href='https://www.chamberofcommerce.com/business-directory/california/irvine/forklift-dealer/2013048737-pinpoint-diagnostics-mobile-hydraulic-and-forklift-repair-service?source=memberwebsite' target='_blank' rel='noopener noreferrer' aria-label="Chamber of Commerce - Verified Business">
-            <img style='width:auto;height:150px;' id='COCBadgeIMG' src='https://coc.codes/images/badge/2013048737' alt="Pinpoint Diagnostics Chamber of Commerce Badge">
+            <img style='width:auto;height:150px;' id='COCBadgeIMG' src='https://coc.codes/images/badge/2013048737' alt="Pinpoint Diagnostics Chamber of Commerce Badge" loading="lazy" decoding="async">
           </a>
         </div>
       </div>
@@ -2586,40 +2630,23 @@
       });
     });
 
-    // ─── Scroll-in animations for service cards ───
+    // Animate each card once when it enters the viewport.
     const animTargets = document.querySelectorAll('.svc-card, .type-card, .why-card, .deep-card');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    animTargets.forEach(el => {
-      if (!el.classList.contains('svc-card')) {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity .55s ease, transform .55s ease';
-      }
-      io.observe(el);
-    });
-
-    // Fix for non-svc-card elements (type, why, deep)
-    const otherTargets = document.querySelectorAll('.type-card, .why-card, .deep-card');
-    const io2 = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-          }, i * 90);
-          io2.unobserve(entry.target);
-        }
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            window.setTimeout(() => entry.target.classList.add('visible'), index * 80);
+            io.unobserve(entry.target);
+          }
+        });
       });
-    }, { threshold: 0.08 });
-    otherTargets.forEach(el => io2.observe(el));
+      animTargets.forEach(el => io.observe(el));
+    } else {
+      animTargets.forEach(el => el.classList.add('visible'));
+    }
   </script>
 
 </body>
