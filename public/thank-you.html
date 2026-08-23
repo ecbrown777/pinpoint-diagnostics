@@ -2,11 +2,155 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Thank You</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Sent | Pinpoint Diagnostics</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://pinpoint-diagnostics.com/thank-you.html">
+  <link rel="icon" type="image/png" href="pd-logo.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="pd-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:   #0B2545;
+      --yellow: #F5C106;
+      --dark:   #060D1A;
+      --white:  #FFFFFF;
+      --green:  #16A34A;
+      --text:   #1A1F2E;
+      --text-lt:#5E6E82;
+      --silver-lt: #D6DCE4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--navy) 0%, #163762 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .card {
+      background: var(--white);
+      max-width: 540px;
+      width: 100%;
+      padding: 52px 44px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+    @media (max-width: 480px) { .card { padding: 36px 24px; } }
+
+    .check-circle {
+      width: 72px; height: 72px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2rem;
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 12px;
+    }
+    .accent { color: var(--yellow); }
+
+    p {
+      color: var(--text-lt);
+      line-height: 1.75;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .divider {
+      width: 48px; height: 3px;
+      background: var(--yellow);
+      margin: 20px auto;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: #FDD835; }
+    .btn-outline {
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+    .note {
+      font-size: 0.82rem;
+      color: var(--text-lt);
+      margin-top: 20px;
+    }
+  </style>
 </head>
 <body>
-  <h2>Thank you!</h2>
-  <p>Your message has been sent successfully.</p>
+  <div class="card" role="main">
+    <div class="check-circle" aria-hidden="true">✓</div>
+
+    <h1>Message <span class="accent">Sent!</span></h1>
+    <div class="divider"></div>
+
+    <p>Thanks for reaching out to <strong>Pinpoint Diagnostics</strong>. Your message has been delivered to Eric and we'll get back to you as soon as possible — usually within one business day.</p>
+
+    <p>For urgent service calls or equipment emergencies, please call us directly:</p>
+
+    <div class="cta-row">
+      <a href="tel:9493318520" class="btn-primary">📞 949-331-8520</a>
+      <a href="/" class="btn-outline">← Back to Home</a>
+    </div>
+
+    <p class="note">Pinpoint Diagnostics · Mobile Forklift &amp; Hydraulic Repair · All of Orange County, CA</p>
+  </div>
+
+  <script>
+    // Auto-redirect to home after 30 seconds
+    setTimeout(() => { window.location.href = '/'; }, 30000);
+  </script>
 </body>
 </html>
