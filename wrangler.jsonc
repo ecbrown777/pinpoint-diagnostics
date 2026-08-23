@@ -12,12 +12,10 @@
     "nodejs_compat"
   ],
 
-  // Serve static files from /public
   "assets": {
     "directory": "./public"
   },
 
-  // Full-site Worker routing
   "routes": [
     {
       "pattern": "https://pinpoint-diagnostics.com/*",
@@ -29,4 +27,3 @@
     }
   ]
 }
-
