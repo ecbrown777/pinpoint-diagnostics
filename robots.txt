@@ -1,46 +1,4 @@
-# Pinpoint Diagnostics — robots.txt
-# Single-page site: allow full crawl access to all legitimate crawlers.
-
 User-agent: *
-Allow: /
-
-# ─── Standard search engines (explicit for clarity) ───
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# ─── AI answer-engine crawlers (ChatGPT Search, Perplexity, Claude) ───
-# These fetch pages live to answer user queries and cite sources —
-# distinct from AI *training* crawlers below.
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-# ─── AI training crawlers ───
-# Allowed here for maximum visibility/citation potential. If you'd
-# rather your content not be used for model training (this does NOT
-# affect Google/Bing search indexing, which Googlebot/Bingbot handle
-# separately), change these three to "Disallow: /".
-User-agent: GPTBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: CCBot
 Allow: /
 
 Sitemap: https://pinpoint-diagnostics.com/sitemap.xml
